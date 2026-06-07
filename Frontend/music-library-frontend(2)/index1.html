@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Library</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(to right, #1e3c72, #2a5298);
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    nav {
+      background-color: #111;
+    }
+    nav .nav-link {
+      color: #fff !important;
+      font-weight: 500;
+    }
+    .card {
+      background-color: #222;
+      border: none;
+      color: #fff;
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: scale(1.05);
+    }
+    .playlist-btn {
+      background-color: #ff4081;
+      border: none;
+    }
+    .playlist-btn:hover {
+      background-color: #e91e63;
+    }
+    #player button {
+      margin: 5px;
+      border-radius: 50px;
+      padding: 10px 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="#">🎵 Music Library</a>
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Search</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Your Library</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Create Playlist</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Song List -->
+  <section class="container my-5">
+    <h2 class="mb-4">Available Songs</h2>
+    <input type="text" id="search" class="form-control mb-3" placeholder="Search by artist, album, director">
+    <div class="row" id="song-list">
+      <!-- Example Song Card -->
+      <div class="col-md-4 mb-4">
+        <div class="card p-3">
+          <h5>Shape of You</h5>
+          <p>Artist: Ed Sheeran</p>
+          <p>Album: Divide</p>
+          <button class="btn btn-sm btn-primary">Add to Playlist</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Playlist -->
+  <section class="container my-5">
+    <h2>Your Playlists</h2>
+    <button class="btn playlist-btn mb-3" onclick="createPlaylist()">+ Create Playlist</button>
+    <div id="playlist-list" class="row">
+      <!-- Example Playlist -->
+      <div class="col-md-4 mb-4">
+        <div class="card p-3">
+          <h5>My Favorites</h5>
+          <p>10 Songs</p>
+          <button class="btn btn-sm btn-warning">Edit</button>
+          <button class="btn btn-sm btn-danger">Delete</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Player Controls -->
+  <section id="player" class="container text-center my-5">
+    <h2>Player Controls</h2>
+    <button class="btn btn-success">▶ Play</button>
+    <button class="btn btn-danger">⏹ Stop</button>
+    <button class="btn btn-info">🔁 Repeat</button>
+    <button class="btn btn-secondary">🔀 Shuffle</button>
+  </section>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function createPlaylist() {
+      alert("New playlist created!");
+    }
+  </script>
+</body>
+</html>

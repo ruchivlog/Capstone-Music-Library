@@ -1,0 +1,377 @@
+/* ============================================================================
+   GLOBAL DESIGN VARIABLES & ROOT ARCHITECTURE OVERRIDES
+   ============================================================================ */
+:root {
+  --app-bg: #0b0b12;
+  --panel-bg: #13131e;
+  --card-hover-bg: #1c1c2b;
+  --primary-accent: #6366f1;
+  --primary-accent-hover: #4f46e5;
+  --text-main: #ffffff;
+  --text-dim: #8e8ea0;
+  --text-muted-dark: #4e4e61;
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --playback-height: 84px;
+  --sidebar-width: 220px;
+}
+
+body {
+  background-color: var(--app-bg);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* Helper Utilities */
+.extra-small-text { font-size: 11px !important; }
+.small-text { font-size: 12.5px !important; }
+
+/* Custom Form Fields Overrides */
+.top-search-field {
+  background-color: var(--panel-bg) !important;
+  border: 1px solid var(--border-subtle) !important;
+  font-size: 13px;
+  color: var(--text-main) !important;
+  height: 38px;
+  padding-left: 36px !important;
+}
+.top-search-field:focus {
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2) !important;
+  border-color: var(--primary-accent) !important;
+}
+
+.search-input-box { width: 340px; }
+.search-icon-embed {
+  position: absolute;
+  left: 13px;
+  top: 12px;
+  font-size: 13px;
+}
+
+/* ============================================================================
+   LEFT NAVIGATION BAR COMPONENT DECK LAYOUT STYLES
+   ============================================================================ */
+.app-sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: var(--sidebar-width);
+  height: calc(100vh - var(--playback-height));
+  background-color: var(--app-bg);
+  border-right: 1px solid var(--border-subtle);
+  padding: 24px 12px;
+  z-index: 1000;
+}
+
+.brand-logo-circle {
+  width: 26px;
+  height: 26px;
+  background: linear-gradient(135deg, #818cf8, #4f46e5);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-item {
+  color: var(--text-dim) !important;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 9px 12px !important;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.sidebar-item i {
+  font-size: 14px;
+  width: 18px;
+  text-align: center;
+}
+.sidebar-item:hover, .sidebar-item.active {
+  color: var(--text-main) !important;
+  background-color: var(--panel-bg);
+}
+
+.sidebar-section-header {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-muted-dark);
+  font-weight: 700;
+  padding: 10px 12px 6px 12px;
+}
+
+.sidebar-playlist-scroll {
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.sidebar-playlist-scroll::-webkit-scrollbar { width: 3px; }
+.sidebar-playlist-scroll::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 2px; }
+
+/* Mini Menu Playlist Thumb Row Styles */
+.menu-playlist-link-row {
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.menu-playlist-link-row:hover { background-color: var(--border-subtle); }
+
+/* ============================================================================
+   MAIN CONTENT WORKSPACE MODULE STYLES
+   ============================================================================ */
+.app-viewport {
+  margin-left: var(--sidebar-width);
+  padding: 24px 32px calc(var(--playback-height) + 32px) 32px;
+  min-height: 100vh;
+  background-color: var(--app-bg);
+}
+
+/* User Action Clusters Top Header Area Styles */
+.notification-bell-trigger {
+  background: var(--panel-bg);
+  border: 1px solid var(--border-subtle);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.user-avatar-frame {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--primary-accent);
+}
+.user-avatar-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ============================================================================
+   HERO PRESENTATION CONTENT DISPLAY BANNER LAYER STYLES
+   ============================================================================ */
+.hero-display-banner {
+  background: linear-gradient(105deg, #1e1b4b 0%, #311042 100%);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+.hero-left-text-z-index { position: relative; z-index: 10; }
+.hero-action-btn-pill {
+  background-color: var(--primary-accent) !important;
+  border: none !important;
+  font-size: 12px !important;
+  padding: 8px 20px !important;
+}
+.hero-action-btn-pill:hover { background-color: var(--primary-accent-hover) !important; }
+.hero-right-graphic-vector-illustration {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 45%;
+  height: 100%;
+  opacity: 0.25;
+  pointer-events: none;
+}
+.hero-right-graphic-vector-illustration img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mask-image: linear-gradient(to left, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%);
+  -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%);
+}
+
+/* Filter Capsule Badges Pill Strips Styles */
+.filter-capsule {
+  background-color: var(--panel-bg) !important;
+  color: var(--text-dim) !important;
+  font-weight: 500;
+  font-size: 11px !important;
+  padding: 8px 14px !important;
+  border-radius: 20px !important;
+  border: 1px solid var(--border-subtle) !important;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.filter-capsule:hover, .filter-capsule.active {
+  background-color: rgba(99, 102, 241, 0.15) !important;
+  color: #a5b4fc !important;
+  border-color: var(--primary-accent) !important;
+}
+
+/* ============================================================================
+   HIGH-FIDELITY APP MUSIC CARD BLOCK COMPONENT OBJECTS (REF DESIGN INSPIRED)
+   ============================================================================ */
+.music-dashboard-card {
+  background-color: var(--panel-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 12px;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s;
+  cursor: pointer;
+  height: 100%;
+}
+.music-dashboard-card:hover {
+  transform: translateY(-4px);
+  background-color: var(--card-hover-bg);
+}
+
+.card-media-square-frame {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  background-color: #1a1a26;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+.card-media-square-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Media Controls Inside the Music Cards Layer */
+.card-mini-player-overlay {
+  background-color: rgba(19, 19, 30, 0.95);
+  border-radius: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-subtle);
+}
+.card-micro-timeline-progress {
+  height: 2.5px !important;
+  background-color: #2a2a3d !important;
+}
+.card-micro-timeline-progress .progress-bar {
+  background-color: var(--primary-accent) !important;
+}
+
+.card-action-icon-btn {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 11px;
+  transition: color 0.15s, transform 0.15s;
+}
+.card-action-icon-btn:hover {
+  color: var(--text-main);
+  transform: scale(1.15);
+}
+
+.card-text-metadata-frame h6 {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+.card-text-metadata-frame p {
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+
+/* ============================================================================
+   PLAYLIST CANVAS TABLE MATRIX SURFACE STYLE COMPONENTS
+   ============================================================================ */
+.playlist-sub-table-box {
+  background-color: var(--panel-bg);
+  border: 1px solid var(--border-subtle);
+}
+.track-row-strip {
+  border-radius: 6px;
+  transition: background-color 0.15s;
+  cursor: pointer;
+}
+.track-row-strip:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* ============================================================================
+   FIXED LOWER FOOTER MEDIA PLAYBACK INTERACTIVE BAR DECK CONTROL ENGINE
+   ============================================================================ */
+.app-playback-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  height: var(--playback-height);
+  background-color: var(--panel-bg);
+  border-top: 1px solid var(--border-subtle);
+  z-index: 2000;
+  box-shadow: 0 -10px 30px rgba(0,0,0,0.4);
+}
+
+/* Left Metadata Identity Slot Fixed Constraint Layout */
+.playback-left-meta-identity-slot {
+  width: 25%;
+  min-width: 220px;
+}
+.track-mini-thumbnail-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.track-mini-thumbnail-box img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Control Buttons Elements */
+.btn-media-action {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 13px;
+  transition: color 0.15s;
+}
+.btn-media-action:hover { color: var(--text-main); }
+
+.master-play-pause-circle-trigger {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--text-main) !important;
+  border: none !important;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.master-play-pause-circle-trigger:hover { transform: scale(1.08); }
+
+.playback-timer-label {
+  font-size: 11px;
+  color: var(--text-muted-dark);
+  font-weight: 500;
+  min-width: 30px;
+}
+
+/* Range Sliders Stylings Native Controls Override */
+.media-timeline-range-slider-input {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3.5px;
+  background: #2e2e42;
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.media-timeline-range-slider-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text-main);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  transition: transform 0.1s;
+}
+.media-timeline-range-slider-input:hover::-webkit-slider-thumb {
+  transform: scale(1.3);
+  background: var(--primary-accent);
+}
+
+/* Modal Dark Surfaces Styling */
+.custom-modal-dark-surface {
+  background-color: #12121c !important;
+  border: 1px solid var(--border-subtle) !important;
+}

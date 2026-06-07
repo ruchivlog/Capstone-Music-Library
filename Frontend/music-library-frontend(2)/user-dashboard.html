@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Music Library Dashboard</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-sidebar d-flex flex-column">
+    <div class="sidebar-brand-strip d-flex align-items-center gap-2 mb-4">
+      <div class="brand-logo-circle">
+        <i class="fas fa-play text-white fs-6"></i>
+      </div>
+      <span class="fs-6 fw-bold text-white tracking-wide">MusicSpace</span>
+    </div>
+
+    <nav class="nav flex-column gap-1 mb-4">
+      <a class="nav-link sidebar-item active" onclick="switchMainView('home')">
+        <i class="fas fa-home"></i> Home
+      </a>
+      <a class="nav-link sidebar-item">
+        <i class="fas fa-th-large"></i> Dashboard
+      </a>
+      <a href="playlist.html" class="nav-link sidebar-item">
+        📂 My Playlists
+      </a>
+      <a class="nav-link sidebar-item" onclick="switchMainView('playlist')">
+        <i class="fas fa-folder"></i> Library
+      </a>
+      <a class="nav-link sidebar-item">
+        <i class="fas fa-bookmark"></i> Savers
+      </a>
+    </nav>
+
+    <div class="sidebar-section-header">Music</div>
+    <nav class="nav flex-column gap-1 mb-4">
+      <a class="nav-link sidebar-item">
+        <i class="fas fa-music"></i> Music
+      </a>
+      <a class="nav-link sidebar-item" data-bs-toggle="modal" data-bs-target="#newPlaylistModal">
+        <i class="fas fa-plus-circle"></i> New Playlist
+      </a>
+      <a class="nav-link sidebar-item">
+        <i class="fas fa-redo"></i> Repeat
+      </a>
+    </nav>
+
+    <div class="d-flex justify-content-between align-items-center px-3 mb-2">
+      <span class="sidebar-section-header m-0">Playlists</span>
+      <a href="#" class="text-primary text-decoration-none extra-small-text">See all</a>
+    </div>
+    <div class="sidebar-playlist-scroll flex-grow-1" id="sidebarPlaylistsMenuList">
+      </div>
+  </div>
+
+  <div class="app-viewport">
+    
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div class="position-relative search-input-box">
+        <i class="fas fa-search search-icon-embed text-muted"></i>
+        <input id="globalSearchInput" type="text" class="form-control top-search-field text-white rounded-3" placeholder="Search by name, artist, director, album..." onkeyup="filterShowroomCatalog(this.value)">
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn notification-bell-trigger position-relative" onclick="toggleSystemLogsPanel()">
+          <i class="far fa-bell text-white fs-5"></i>
+          <span class="position-absolute top-1 start-75 translate-middle p-1 bg-danger border border-light rounded-circle"></span>
+        </button>
+        <div class="user-avatar-frame">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Profile User Avatar Face Picture">
+        </div>
+
+        <div class="position-absolute bg-dark border rounded-3 p-3 text-start shadow-lg" id="logsDropdownPanel" style="display: none; right: 40px; top: 75px; width: 320px; z-index: 2200; border-color: rgba(255,255,255,0.1) !important;">
+          <h6 class="fw-bold text-primary border-bottom pb-2 mb-2" style="font-size:13px;">Microservice Diagnostics</h6>
+          <div id="logsContainerElement" style="max-height: 180px; overflow-y: auto;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="homeDashboardView">
+      
+      <div class="hero-display-banner d-flex align-items-center justify-content-between mb-4 p-4 p-md-5 position-relative overflow-hidden">
+        <div class="hero-left-text-z-index py-2" style="max-width: 50%;">
+          <h2 class="fw-bold text-white mb-2" style="font-size: 28px;">Good Evening 👋</h2>
+          <p class="text-white-50 small mb-4">I think about you in every song I listen to. Stream, manage, and curate playlist records over distributed microservice clusters seamlessly.</p>
+          <button class="btn btn-primary hero-action-btn-pill px-4 fw-bold text-white rounded-pill text-xs" onclick="switchMainView('playlist')">Learn More</button>
+        </div>
+        <div class="hero-right-graphic-vector-illustration">
+          <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=500&q=80" alt="Aesthetic headphone vinyl display background cover style composition decoration artwork">
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <h6 class="text-secondary small fw-bold uppercase tracking-wider mb-3">Tags</h6>
+        <div class="d-flex flex-wrap gap-2">
+          <span class="badge filter-capsule active">Aminty</span>
+          <span class="badge filter-capsule">Dnodded</span>
+          <span class="badge filter-capsule">Dea</span>
+          <span class="badge filter-capsule">Vetnxina</span>
+          <span class="badge filter-capsule">Nica</span>
+          <span class="badge filter-capsule">Sanations</span>
+          <span class="badge filter-capsule">Music</span>
+          <span class="badge filter-capsule">Words</span>
+          <span class="badge filter-capsule">Stress</span>
+        </div>
+      </div>
+
+      <div class="mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h4 class="fw-bold text-white m-0" style="font-size: 18px;">Trending Songs</h4>
+          <a href="#" class="text-muted text-decoration-none small-text" id="catalogSongsCounter">0 Tracks Available</a>
+        </div>
+
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-3" id="polaroidShowroomTargetGrid">
+          </div>
+      </div>
+    </div>
+
+    <div id="playlistDashboardView" style="display: none;">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <p class="text-uppercase text-muted extra-small-text fw-bold tracking-widest mb-1">Custom Databases</p>
+          <h4 class="fw-bold text-white m-0" style="font-size: 20px;">Playlists Manager</h4>
+        </div>
+        <button class="btn btn-primary text-white fw-bold px-4 py-2 rounded-pill small-text" data-bs-toggle="modal" data-bs-target="#newPlaylistModal">
+          <i class="fas fa-plus me-2"></i>Create Playlist Folder
+        </button>
+      </div>
+
+      <div class="row row-cols-1 row-cols-md-3 g-3 mb-4" id="playlistFoldersGridContainer">
+        </div>
+
+      <div id="activePlaylistSubWorkspace" class="playlist-sub-table-box p-4 rounded-3" style="display: none;">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center border-bottom border-secondary pb-3 mb-3 gap-2">
+          <div>
+            <span class="text-primary text-uppercase extra-small-text fw-bold tracking-widest">Active Folder Path Layout</span>
+            <h3 class="fw-bold text-white mt-1 mb-1" id="workspacePlaylistTitle" style="font-size: 18px;">No Folder Loaded</h3>
+            <p class="text-muted extra-small-text mb-0" id="workspacePlaylistDesc">Select a catalog block directory index card from options list above.</p>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-light rounded-pill px-3 extra-small-text" onclick="shuffleActiveQueue()"><i class="fas fa-random me-1"></i>Shuffle Sequence</button>
+            <button class="btn btn-sm btn-outline-danger rounded-pill px-3 extra-small-text" onclick="deleteTargetActivePlaylist()"><i class="fas fa-trash me-1"></i>Delete Folder</button>
+          </div>
+        </div>
+
+        <div class="mb-3" style="max-width: 320px;">
+          <input type="text" class="form-control form-control-sm bg-dark text-white border-0 px-3 py-2 rounded-3" style="background-color: #1e1e24 !important;" placeholder="🔍 Filter songs inside this playlist..." onkeyup="filterSongsInsideCurrentPlaylist(this.value)">
+        </div>
+
+        <div class="row mx-0 text-muted extra-small-text fw-bold text-uppercase mb-2 border-bottom border-secondary pb-2 px-2">
+          <div class="col-md-5">Song Title & Singer</div>
+          <div class="col-md-4">Music Director / Studio</div>
+          <div class="col-md-3 text-end">Operational Actions</div>
+        </div>
+        <div id="activePlaylistSongRowsTarget">
+          </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="app-playback-bar d-flex align-items-center justify-content-between px-4">
+    
+    <div class="playback-left-meta-identity-slot d-flex align-items-center gap-3">
+      <div class="track-mini-thumbnail-box flex-shrink-0" id="deckMiniThumbnailContainer">
+        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=100&q=80" alt="Active dynamic mini playing media record square thumbnail clip art metadata layer view container" id="deckTrackImageNode">
+      </div>
+      <div class="flex-grow-1 overflow-hidden" style="min-width: 0;">
+        <h6 class="fw-bold text-white m-0 text-truncate" id="deckTrackTitle" style="font-size: 13.5px; display: block; width: 100%;">No Active Payload</h6>
+        <small class="text-muted d-block text-truncate mt-0.5" id="deckTrackSubtext" style="font-size: 11px; width: 100%;">Select an illustrative track card to deploy streaming audio pipelines</small>
+      </div>
+    </div>
+
+    <div class="d-flex flex-column align-items-center gap-1" style="width: 42%; max-width: 580px;">
+      <div class="d-flex align-items-center gap-4 media-action-buttons-group">
+        <button class="btn btn-media-action" onclick="shuffleActiveQueue()"><i class="fas fa-random" title="Shuffle Engine Pipeline Controller Toggle Button Trigger"></i></button>
+        <button class="btn btn-media-action" onclick="skipPreviousTrack()"><i class="fas fa-step-backward"></i></button>
+        <button class="btn btn-light master-play-pause-circle-trigger d-flex align-items-center justify-content-center" id="deckMasterPlayTriggerBtn" onclick="togglePlaybackEngine()">
+          <i class="fas fa-play text-black fs-6" style="padding-left: 2px;"></i>
+        </button>
+        <button class="btn btn-media-action" onclick="skipNextTrack()"><i class="fas fa-step-forward"></i></button>
+        <button class="btn btn-media-action" onclick="toggleLoopPlaybackEngine()"><i class="fas fa-redo" id="deckLoopStateIcon" title="Continuous Loop Tracking Repeat Mode Toggle Button Trigger"></i></button>
+      </div>
+      <div class="d-flex align-items-center w-100 gap-2 mt-1">
+        <span class="playback-timer-label text-end" id="deckCurrentTimeLabel">0:00</span>
+        <div class="flex-grow-1 px-1 d-flex align-items-center">
+          <input type="range" class="media-timeline-range-slider-input w-100" id="deckMasterScrubberInput" min="0" max="100" value="0" oninput="adjustAudioCurrentTimelineTime(this.value)">
+        </div>
+        <span class="playback-timer-label text-start" id="deckDurationLabel">0:00</span>
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center justify-content-end gap-2" style="width: 25%; min-width: 130px;">
+      <button class="btn btn-media-action p-0 me-1"><i class="fas fa-volume-up fs-6 text-muted"></i></button>
+      <input type="range" class="media-timeline-range-slider-input" style="max-width: 85px; height: 3px;" min="0" max="1" step="0.05" value="0.80" oninput="adjustAudioDriverVolume(this.value)">
+      <button class="btn btn-media-action p-0 ms-2"><i class="fas fa-bars fs-6 text-muted"></i></button>
+    </div>
+  </div>
+
+  <div class="modal fade" id="newPlaylistModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content custom-modal-dark-surface text-white border-0 shadow-lg">
+        <div class="modal-header border-0 pb-0">
+          <h6 class="modal-title fw-bold"><i class="fas fa-folder-plus text-primary me-2"></i>New Playlist</h6>
+          <button type="button" class="btn-close btn-close-white small-text" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body pt-3">
+          <div class="mb-3">
+            <label class="form-label text-muted extra-small-text fw-bold text-uppercase">Folder Name Title</label>
+            <input type="text" id="modalPlaylistNameField" class="form-control top-search-field text-white border-0 py-2" placeholder="e.g., Chill Study Vibes">
+          </div>
+          <button type="button" class="btn btn-primary text-white fw-bold w-100 py-2 rounded-pill small-text" onclick="triggerCreatePlaylistTransaction()">Save Folder Record</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="moveSongToPlaylistModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content custom-modal-dark-surface text-white border-0 shadow-lg">
+        <div class="modal-header border-0 pb-0">
+          <h6 class="modal-title fw-bold"><i class="fas fa-plus text-primary me-2"></i>Add to Playlist</h6>
+          <button type="button" class="btn-close btn-close-white small-text" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="bufferedSongIdPointer">
+          <p class="text-muted extra-small-text mb-3">Select a playlist destination mapping directory layout block folder location path:</p>
+          <div class="list-group rounded-2 overflow-hidden" id="modalPlaylistsGroupLinkTarget">
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/user.js"></script>
+</body>
+</html>

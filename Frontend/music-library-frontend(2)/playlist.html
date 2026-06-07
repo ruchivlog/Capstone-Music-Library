@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Application Studio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #0b0c10;
+            --bg-sidebar: #12141c;
+            --bg-card: #1a1d29;
+            --text-main: #f1f2f6;
+            --text-muted: #747d8c;
+            --accent-gradient: linear-gradient(135deg, #ff416c, #ff4b2b);
+            --neon-blue: #00d2ff;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            margin: 0;
+        }
+
+        .app-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            grid-template-rows: 60px 1fr 90px;
+            height: 100vh;
+            grid-template-areas: 
+                "sidebar topbar"
+                "sidebar main"
+                "player player";
+        }
+
+        .top-navbar {
+            grid-area: topbar;
+            background-color: rgba(11, 12, 16, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            z-index: 10;
+        }
+
+        .search-wrapper {
+            position: relative;
+            width: 300px;
+        }
+
+        .search-wrapper i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .search-wrapper input {
+            width: 100%;
+            background: #181a24;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 6px 15px 6px 38px;
+            color: white;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+
+        .search-wrapper input:focus {
+            border-color: rgba(255, 255, 255, 0.2);
+            outline: none;
+            background: #202330;
+        }
+
+        .sidebar-pane {
+            grid-area: sidebar;
+            background-color: var(--bg-sidebar);
+            border-right: 1px solid rgba(255, 255, 255, 0.03);
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 30px;
+            padding-left: 10px;
+        }
+
+        .brand-dot {
+            width: 12px;
+            height: 12px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+        }
+
+        .nav-section-title {
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin: 20px 0 10px 10px;
+            font-weight: 700;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px 15px;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-link:hover, .sidebar-link.active {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .sidebar-link.active i {
+            color: var(--neon-blue);
+        }
+
+        .main-workspace {
+            grid-area: main;
+            overflow-y: auto;
+            background: linear-gradient(to bottom, #141722, #0b0c10);
+            padding: 30px;
+        }
+
+        .playlist-jumbotron {
+            display: flex;
+            align-items: flex-end;
+            gap: 25px;
+            margin-bottom: 35px;
+            padding: 20px;
+            border-radius: 16px;
+            background: linear-gradient(to right, rgba(255, 65, 108, 0.08), rgba(0, 210, 255, 0.02));
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .playlist-art-cover {
+            width: 160px;
+            height: 160px;
+            background: linear-gradient(45deg, #da22ff, #9114ff);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .playlist-art-cover.dynamic-gradient {
+            background: var(--accent-gradient);
+        }
+
+        .track-grid-header {
+            display: grid;
+            grid-template-columns: 40px 2fr 1fr 1fr 100px;
+            padding: 10px 20px;
+            color: var(--text-muted);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 10px;
+        }
+
+        .track-row-item {
+            display: grid;
+            grid-template-columns: 40px 2fr 1fr 1fr 100px;
+            align-items: center;
+            padding: 12px 20px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.01);
+            margin-bottom: 6px;
+            transition: background 0.2s;
+            cursor: pointer;
+        }
+
+        .track-row-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .track-mini-art {
+            width: 34px;
+            height: 34px;
+            border-radius: 4px;
+            background: linear-gradient(135deg, #3a7bd5, #3a6073);
+        }
+
+        .playback-footer-dock {
+            grid-area: player;
+            background-color: #12141c;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            z-index: 100;
+        }
+
+        .current-track-details {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            width: 30%;
+        }
+
+        .center-player-core {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            width: 40%;
+        }
+
+        .media-action-buttons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .control-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .control-btn:hover, .control-btn.active-toggle {
+            color: #fff;
+        }
+
+        .control-btn.active-toggle {
+            color: var(--neon-blue) !important;
+        }
+
+        .play-master-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: #fff;
+            color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .play-master-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .timeline-slider-track {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .progress-bar-container {
+            flex: 1;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .progress-fill {
+            width: 35%;
+            height: 100%;
+            background: #fff;
+            border-radius: 2px;
+        }
+
+        .right-volume-utilities {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            justify-content: flex-end;
+            width: 30%;
+            color: var(--text-muted);
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    
+    <header class="top-navbar">
+        <div class="search-wrapper">
+            <i class="fas fa-search"></i>
+            <input type="text" id="globalCatalogSearchInput" placeholder="Search across catalog..." oninput="filterShowroomCatalog(this.value)">
+        </div>
+        <div class="d-flex align-items-center gap-4">
+            <span id="gatewayStatusIndicator" style="font-size: 12px; color: var(--text-muted);">
+                <i class="fas fa-circle-notch fa-spin me-1"></i> Syncing Engine Nodes...
+            </span>
+            <div class="d-flex align-items-center gap-2">
+                <i class="far fa-user-circle fa-lg text-white-50"></i>
+                <small id="identityTelemetryBadge" class="text-white-50" style="font-size:13px;">Guest Client</small>
+            </div>
+            <input type="hidden" id="userId" value="">
+            <button class="btn btn-sm btn-outline-dark text-muted border-0" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i></button>
+        </div>
+    </header>
+
+    <aside class="sidebar-pane">
+        <div class="brand-header">
+            <div class="brand-dot"></div>
+            <h5 class="m-0 fw-bold tracking-wide">STUDIO PLAYER</h5>
+        </div>
+
+        <nav>
+            <a href="#" class="sidebar-link active"><i class="fas fa-home"></i> Discovery Hub</a>
+            <a href="#" class="sidebar-link"><i class="fas fa-compass"></i> Explore Elements</a>
+            <a href="#" class="sidebar-link"><i class="fas fa-radio"></i> Live Streams</a>
+        </nav>
+
+        <div class="d-flex justify-content-between align-items-center mt-4 mb-2 px-2">
+            <div class="nav-section-title m-0">Playlists</div>
+            <span id="collectionTracksCounter" class="badge bg-dark text-muted rounded-pill" style="font-size: 10px;">0 Map Nodes</span>
+        </div>
+
+        <div class="px-2 mb-3">
+            <div class="input-group input-group-sm">
+                <input type="text" id="playlistName" class="form-control bg-dark border-0 text-white" placeholder="Create reference index..." style="font-size: 12px;">
+                <button class="btn btn-secondary bg-opacity-20 border-0" onclick="createPlaylist()"><i class="fas fa-plus text-white-50"></i></button>
+            </div>
+        </div>
+
+        <div id="playlistList" class="d-flex flex-column gap-1 overflow-y-auto" style="max-height: 250px;"></div>
+
+        <div class="nav-section-title mt-4">Global Registries</div>
+        <div id="globalSongDiscoveryCatalog" class="d-flex flex-column gap-1 overflow-y-auto" style="max-height: 250px;"></div>
+    </aside>
+
+    <main class="main-workspace">
+        <section class="playlist-jumbotron">
+            <div class="playlist-art-cover dynamic-gradient">
+                <i class="fas fa-music fa-3x text-white-50"></i>
+            </div>
+            <div>
+                <span class="text-uppercase tracking-wider fw-bold" style="font-size: 11px; color: var(--text-muted);">System Managed Workspace</span>
+                <h1 id="activePlaylistTitle" class="display-5 fw-black text-white my-1" style="font-weight: 800;">No Playlist Selected</h1>
+                <p class="text-muted small m-0">Highlight an active dataset to link song indices, track content pipelines, and structure media models.</p>
+            </div>
+        </section>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="m-0 fw-bold" style="font-size: 18px;">Track Mappings</h4>
+            <div class="search-wrapper" style="width: 250px;">
+                <i class="fas fa-filter"></i>
+                <input type="text" id="playlistSongsSearchInput" placeholder="Filter active folder contents..." oninput="filterSongsInsideCurrentPlaylist(this.value)">
+            </div>
+        </div>
+
+        <div class="track-grid-header">
+            <div>#</div>
+            <div>Title</div>
+            <div>Artist/Director</div>
+            <div>Album</div>
+            <div class="text-end">Actions</div>
+        </div>
+
+        <div id="activePlaylistSongRowsTarget">
+            <div class="text-center py-5 text-muted small">
+                Select a data node from the sidebar workspace to display active reference contents.
+            </div>
+        </div>
+    </main>
+
+    <footer class="playback-footer-dock">
+        <div class="current-track-details">
+            <div class="track-mini-art d-flex align-items-center justify-content-center">
+                <i class="fas fa-compact-disc text-white-50"></i>
+            </div>
+            <div class="overflow-hidden">
+                <h6 id="dockedTrackTitle" class="m-0 text-white text-truncate small fw-bold">Playback Engine Offline</h6>
+                <small id="currentPlayingTrackDisplay" class="text-muted d-block text-truncate" style="font-size:11px;">System Node Idle State</small>
+            </div>
+        </div>
+
+        <div class="center-player-core">
+            <div class="media-action-buttons">
+                <button id="btnShuffle" class="control-btn" onclick="togglePlayerFeature('Shuffle')"><i class="fas fa-shuffle"></i></button>
+                <button class="control-btn"><i class="fas fa-step-backward"></i></button>
+                <button id="btnPlay" class="play-master-btn" onclick="simulatePlaybackAction('Play')"><i class="fas fa-play"></i></button>
+                <button class="control-btn" onclick="simulatePlaybackAction('Stop')"><i class="fas fa-stop"></i></button>
+                <button class="control-btn"><i class="fas fa-step-forward"></i></button>
+                <button id="btnRepeat" class="control-btn" onclick="togglePlayerFeature('Repeat')"><i class="fas fa-repeat"></i></button>
+            </div>
+            <div class="timeline-slider-track">
+                <span>0:00</span>
+                <div class="progress-bar-container">
+                    <div class="progress-fill"></div>
+                </div>
+                <span>3:45</span>
+            </div>
+        </div>
+
+        <div class="right-volume-utilities">
+            <i class="fas fa-list-numeric small"></i>
+            <i class="fas fa-laptop-code small"></i>
+            <div class="d-flex align-items-center gap-2" style="width: 100px;">
+                <i class="fas fa-volume-high small"></i>
+                <div class="progress-bar-container" style="height: 3px;"><div class="progress-fill" style="width: 75%;"></div></div>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<div class="modal fade" id="updatePlaylistModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-white border-0 shadow-lg" style="border-radius: 12px; background-color: #161922 !important;">
+            <div class="modal-header border-0 pb-0">
+                <h6 class="modal-title fw-bold"><i class="fas fa-edit text-warning me-2"></i>Modify Folder Label Reference</h6>
+                <button type="button" class="btn-close btn-close-white small" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body py-3">
+                <input type="hidden" id="editPlaylistId">
+                <div class="mb-2">
+                    <label class="form-label text-muted" style="font-size: 11px;">Playlist Target Label</label>
+                    <input type="text" id="editPlaylistName" class="form-control bg-dark border-0 text-white small py-2" style="font-size: 13px;">
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-sm text-muted" data-bs-dismiss="modal">Halt Action</button>
+                <button type="button" class="btn btn-sm btn-primary px-3 rounded-pill" onclick="commitPlaylistUpdateSequence()">Apply Transformations</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/playlist.js"></script>
+</body>
+</html>
